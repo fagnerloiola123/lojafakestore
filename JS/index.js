@@ -32,7 +32,7 @@ function exibirProdutos(produtos) {
 
     if (produtos.length === 0) {
         containerProdutos.textContent =
-            "Nenhum produto encontrado nesta categoria.";
+            "Nenhum produto encontrado.";
         return;
     }
 
@@ -90,13 +90,21 @@ function criarCardProduto(produto) {
 function filtrarProdutos() {
     const categoria = document.getElementById("categoria").value;
 
-    if (categoria === "all") {
-        exibirProdutos(listaProdutos);
-        return;
-    }
+    const textoPesquisa = document
+        .getElementById("pesquisa")
+        .value
+        .trim()
+        .toLowerCase();
 
     const produtosFiltrados = listaProdutos.filter(function (produto) {
-        return produto.category === categoria;
+        const correspondeCategoria =
+            categoria === "all" ||
+            produto.category === categoria;
+
+        const correspondePesquisa =
+            produto.title.toLowerCase().includes(textoPesquisa);
+
+        return correspondeCategoria && correspondePesquisa;
     });
 
     exibirProdutos(produtosFiltrados);
@@ -114,7 +122,9 @@ function adicionarAoCarrinho(produto) {
 }
 
 const seletorCategoria = document.getElementById("categoria");
+const campoPesquisa = document.getElementById("pesquisa");
 
 seletorCategoria.addEventListener("change", filtrarProdutos);
+campoPesquisa.addEventListener("input", filtrarProdutos);
 
 buscarProdutos();
